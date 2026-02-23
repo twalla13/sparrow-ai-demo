@@ -40,10 +40,10 @@ python3 -m venv venv
 pip install -r requirements.txt
 ```
 
-**Create a `.env` file inside `backend/`:**
+**Create a `.env` file inside `backend/`, find the link for access token in /backend/.env.example file:**
 
 ```
-HF_API_KEY=your_hugging_face_key_here
+HF_API_KEY="your_hugging_face_key_here"
 HF_MODEL= "moonshotai/Kimi-K2-Instruct-0905"
 ```
 
