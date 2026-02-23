@@ -1,0 +1,362 @@
+/* ── Layout ──────────────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #0d0d0d;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #111111;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.header-logo {
+  font-size: 1.3rem;
+}
+
+.header-title {
+  color: #e2e8f0;
+}
+
+.header-subtitle {
+  color: #6b7280;
+  font-weight: 400;
+  font-size: 0.85rem;
+  margin-left: 4px;
+}
+
+/* ── Body (sidebar + chat) ───────────────────────────────────── */
+.body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────── */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #111111;
+  border-right: 1px solid #2a2a2a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-heading {
+  padding: 14px 16px 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.sidebar-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 8px 12px;
+}
+
+.sidebar-list::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-list::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 2px;
+}
+
+.sidebar-item {
+  padding: 9px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 2px;
+  transition: background 0.15s;
+}
+
+.sidebar-item:hover {
+  background: #1a1a1a;
+}
+
+.sidebar-item-text {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.sidebar-item-date {
+  font-size: 0.68rem;
+  color: #4b5563;
+  margin-top: 2px;
+}
+
+.sidebar-empty {
+  padding: 12px 16px;
+  font-size: 0.8rem;
+  color: #4b5563;
+  font-style: italic;
+}
+
+/* ── Chat area ───────────────────────────────────────────────── */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+
+.chat-thread {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-thread::-webkit-scrollbar {
+  width: 5px;
+}
+.chat-thread::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-thread::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 3px;
+}
+
+.chat-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: #4b5563;
+}
+
+.chat-empty-icon {
+  font-size: 2.5rem;
+}
+
+.chat-empty-text {
+  font-size: 0.9rem;
+}
+
+/* ── Message bubbles ─────────────────────────────────────────── */
+.message-row {
+  display: flex;
+  gap: 10px;
+  max-width: 680px;
+}
+
+.message-row.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-row.coach {
+  align-self: flex-start;
+}
+
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  margin-top: 2px;
+}
+
+.message-bubble {
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  max-width: 520px;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.message-row.coach .message-bubble {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: #e2e8f0;
+  border-top-left-radius: 4px;
+}
+
+.message-row.user .message-bubble {
+  background: #166534;
+  color: #f0fdf4;
+  border-top-right-radius: 4px;
+}
+
+.message-time {
+  font-size: 0.65rem;
+  color: #4b5563;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.message-row.user .message-time {
+  text-align: right;
+}
+
+/* ── Typing indicator ────────────────────────────────────────── */
+.typing-row {
+  display: flex;
+  gap: 10px;
+  align-self: flex-start;
+}
+
+.typing-bubble {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  border-top-left-radius: 4px;
+  padding: 12px 16px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6b7280;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* ── Input bar ───────────────────────────────────────────────── */
+.input-bar {
+  flex-shrink: 0;
+  padding: 12px 20px 16px;
+  background: #0d0d0d;
+  border-top: 1px solid #1e1e1e;
+}
+
+.input-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 10px 12px;
+  transition: border-color 0.15s;
+}
+
+.input-form:focus-within {
+  border-color: #166534;
+}
+
+.input-textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  resize: none;
+  max-height: 160px;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.input-textarea::placeholder {
+  color: #4b5563;
+}
+
+.input-textarea::-webkit-scrollbar {
+  width: 3px;
+}
+.input-textarea::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 2px;
+}
+
+.send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  background: #16a34a;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, opacity 0.15s;
+  padding: 0;
+}
+
+.send-btn:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.send-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.input-hint {
+  font-size: 0.68rem;
+  color: #374151;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.error-bar {
+  font-size: 0.8rem;
+  color: #f87171;
+  margin-top: 6px;
+  padding: 0 4px;
+}
